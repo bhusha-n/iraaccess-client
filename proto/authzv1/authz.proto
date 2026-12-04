@@ -1,4 +1,5 @@
 
+
 syntax = "proto3";
 
 package iraaccess.v1;
@@ -6,13 +7,47 @@ package iraaccess.v1;
 option go_package = "github.com/bhusha-n/IraAcesssManager/proto/authzv1;authzv1";
 
 service AccessManager {
+
+  // Administrative role management
   rpc SetRole(SetRoleRequest) returns (SetRoleResponse);
   rpc RemoveRole(RemoveRoleRequest) returns (RemoveRoleResponse);
-  rpc GrantResourceAccess(GrantResourceAccessRequest) returns (GrantResourceAccessResponse);
-  rpc RevokeResourceAccess(RevokeResourceAccessRequest) returns (RevokeResourceAccessResponse);
+
+
+
+  // Authorization
   rpc CheckAccess(CheckAccessRequest) returns (CheckAccessResponse);
   rpc GetUserAccessTree(GetUserAccessTreeRequest) returns (GetUserAccessTreeResponse);
-  rpc GetResourceTypes(GetResourceTypesRequest) returns (GetResourceTypesResponse);
+
+
+
+  // Application-level role definitions
+  rpc CreateRole(CreateRoleRequest) returns (CreateRoleResponse);
+  rpc UpdateRole(UpdateRoleRequest) returns (UpdateRoleResponse);
+  rpc DeleteRole(DeleteRoleRequest) returns (DeleteRoleResponse);
+  rpc ListRoles(ListRolesRequest) returns (ListRolesResponse);
+  rpc GetRoleDetails(GetRoleRequest) returns (GetRoleResponse);
+  rpc GetRoleMembers(GetRoleMembersRequest) returns (GetRoleMembersResponse);
+
+  // Tenant-specific role assignments
+  rpc AssignUserToRole(AssignUserToRoleRequest) returns (AssignUserToRoleResponse);
+  rpc RemoveUserFromRole(RemoveUserFromRoleRequest) returns (RemoveUserFromRoleResponse);
+
+  // Administrative user listing
+  rpc ListSuperAdmins(ListSuperAdminsRequest) returns (ListSuperAdminsResponse);
+  rpc ListTenantAdmins(ListTenantAdminsRequest) returns (ListTenantAdminsResponse);
+
+ // Tenant management
+  rpc CreateTenant(CreateTenantRequest) returns (CreateTenantResponse);
+  rpc DeleteTenant(DeleteTenantRequest) returns (DeleteTenantResponse);
+  rpc ListUserTenants(ListUserTenantsRequest) returns (ListUserTenantsResponse);
+}
+
+
+
+enum AdminRole {
+  ADMIN_ROLE_UNSPECIFIED = 0;
+  ADMIN_ROLE_TENANT_ADMIN = 1;
+  ADMIN_ROLE_SUPER_ADMIN = 3;
 }
 
 enum Action {
@@ -23,24 +58,12 @@ enum Action {
   ACTION_DELETE = 4;
 }
 
-enum Role {
-  ROLE_UNSPECIFIED = 0;
-  ROLE_TENANT_MEMBER = 1;
-  ROLE_TENANT_ADMIN = 2;
-  ROLE_SUPER_ADMIN = 3;
-}
-
-enum ResourceScope {
-  RESOURCE_SCOPE_UNSPECIFIED = 0;
-  RESOURCE_SCOPE_ALL = 1;
-  RESOURCE_SCOPE_SELECTED = 2;
-}
 
 message SetRoleRequest {
   string target_app_id = 1;
   string tenant_id = 2;
   string user_id = 3;
-  Role role = 4;
+  AdminRole role = 4;
   string granted_by = 5;
 }
 
@@ -53,7 +76,7 @@ message RemoveRoleRequest {
   string target_app_id = 1;
   string tenant_id = 2;
   string user_id = 3;
-  Role role = 4;
+  AdminRole role = 4;
   string deleted_by = 5;
 }
 
@@ -63,90 +86,214 @@ message RemoveRoleResponse {
 }
 
 
-message GrantResourceAccessRequest {
-  string target_app_id = 1;
-  string tenant_id = 2;
-  string user_id = 3;
-  string resource_type = 4;
-  ResourceScope scope = 5;
-  repeated string resource_ids = 6;
-  repeated Action actions = 7;
-  string granted_by = 8;
-}
 
-message GrantResourceAccessResponse {
-  bool success = 1;
-  string zed_token = 2;
-}
 
-message RevokeResourceAccessRequest {
-  string target_app_id = 1;
-  string tenant_id = 2;
-  string user_id = 3;
-  string resource_type = 4;
-  ResourceScope scope = 5;
-  repeated string resource_ids = 6;
-  repeated Action actions = 7;
-  string deleted_by = 8;
-}
-
-message RevokeResourceAccessResponse {
-  bool success = 1;
-  string zed_token = 2;
-}
-
-// resource_id is ignored for ACTION_CREATE.
 message CheckAccessRequest {
   string user_id = 1;
   Action action = 2;
   string resource_type = 3;
-  string resource_id = 4;
-  string tenant_id = 5;
+  string tenant_id = 4;
 }
 
 message CheckAccessResponse {
   bool allowed = 1;
 }
 
-// target_app_id empty = caller's own app.
 message GetUserAccessTreeRequest {
   string user_id = 1;
   string target_app_id = 2;
+  bool target_apps_all = 3;
+  string target_tenant_id = 4;
+  bool target_tenants_all = 5;
+  string requested_by = 6; 
 }
 
 message GetUserAccessTreeResponse {
   string user_id = 1;
   ApplicationAccess application = 2;
+
+  repeated ApplicationAccess applications = 3;
 }
+
+
 
 message ApplicationAccess {
   string app_id = 1;
-  Role role = 2;
+  optional AdminRole role = 2;
   repeated TenantAccess tenants = 3;
 }
 
 message TenantAccess {
   string tenant_id = 1;
-  Role role = 2;
+  optional AdminRole role = 2;
   repeated ResourceTypeAccess resource_types = 3;
+  repeated RoleAccess roles = 4;
 }
 
 message ResourceTypeAccess {
   string resource_type = 1;
-  repeated ResourceGrant grants = 2;
+  repeated Action actions = 2;
 }
 
-message ResourceGrant {
-  ResourceScope scope = 1;
-  repeated string resource_ids = 2;
-  repeated Action actions = 3;
+message RoleAccess {
+  string role_id = 1;
+  repeated ResourceTypeAccess resource_types = 2;
 }
 
-// target_app_id empty = caller's own app.
-message GetResourceTypesRequest {
+
+message RolePermission {
+  string resource_type = 1;
+  repeated Action actions = 2;
+}
+
+message CreateRoleRequest {
   string target_app_id = 1;
+  string role_id = 2;
+  repeated RolePermission permissions = 3;
+  string created_by = 4;
 }
 
-message GetResourceTypesResponse {
-  repeated string resource_types = 1;
+message CreateRoleResponse {
+  bool success = 1;
+  string role_id = 2;
+  string zed_token = 3;
+}
+
+message UpdateRoleRequest {
+  string target_app_id = 1;
+  string role_id = 2;
+  repeated RolePermission permissions = 3;
+  string updated_by = 4;
+}
+
+message UpdateRoleResponse {
+  bool success = 1;
+  string zed_token = 2;
+}
+
+message DeleteRoleRequest {
+  string target_app_id = 1;
+  string role_id = 2;
+  string deleted_by = 3;
+}
+
+message DeleteRoleResponse {
+  bool success = 1;
+  string zed_token = 2;
+}
+
+message ListRolesRequest {
+  string target_app_id = 1;
+  string requested_by = 2;
+}
+
+message ListRolesResponse {
+  repeated PermissionRole roles = 1;
+}
+
+message PermissionRole {
+  string role_id = 1;
+}
+
+message GetRoleRequest {
+  string target_app_id = 1;
+  string role_id = 2;
+  string requested_by = 3;
+}
+
+message GetRoleResponse {
+  string role_id = 1;
+  repeated RolePermission permissions = 2;
+}
+
+message GetRoleMembersRequest {
+  string target_app_id = 1;
+  string role_id = 2;
+  string tenant_id = 3;
+  string requested_by = 4;
+}
+
+message GetRoleMembersResponse {
+  string role_id = 1;
+  string tenant_id = 2;
+  repeated string user_ids = 3;
+}
+
+message AssignUserToRoleRequest {
+  string target_app_id = 1;
+  string tenant_id = 2;
+  string role_id = 3;
+  string user_id = 4;
+  string granted_by = 5;
+}
+
+message AssignUserToRoleResponse {
+  bool success = 1;
+  string zed_token = 2;
+}
+
+message RemoveUserFromRoleRequest {
+  string target_app_id = 1;
+  string tenant_id = 2;
+  string role_id = 3;
+  string user_id = 4;
+  string deleted_by = 5;
+}
+
+message RemoveUserFromRoleResponse {
+  bool success = 1;
+  string zed_token = 2;
+}
+
+message ListSuperAdminsRequest {
+  string target_app_id = 1;
+  string requested_by = 2;
+}
+
+message ListSuperAdminsResponse {
+  repeated string user_ids = 1;
+}
+
+message ListTenantAdminsRequest {
+  string target_app_id = 1;
+  string tenant_id = 2;
+  string requested_by = 3;
+}
+
+message CreateTenantRequest {
+  string target_app_id = 1;
+  string tenant_id = 2;
+  string created_by = 3;
+}
+
+message CreateTenantResponse {
+  bool success = 1;
+  string tenant_id = 2;
+  string zed_token = 3;
+}
+
+message DeleteTenantRequest {
+  string target_app_id = 1;
+  string tenant_id = 2;
+  string deleted_by = 3;
+}
+
+message DeleteTenantResponse {
+  bool success = 1;
+  string tenant_id = 2;
+  string zed_token = 3;
+}
+
+message ListTenantAdminsResponse {
+  repeated string user_ids = 1;
+}
+
+message ListUserTenantsRequest {
+  string user_id = 1;
+  string target_app_id = 2;
+  string requested_by=3;
+}
+
+message ListUserTenantsResponse {
+  repeated string tenant_ids = 1;
 }
