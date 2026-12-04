@@ -174,7 +174,7 @@ import (
 )
 
 func main() {
-    client, err := ira.InitializeIraAccess("config/iraaccess.yaml")
+    client, err := ira.InitializeIraAccess("ira-auth.yaml")
     if err != nil {
         log.Fatalf("failed to initialize IraAccess: %v", err)
     }
