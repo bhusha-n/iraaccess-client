@@ -10,7 +10,7 @@ import (
 	"google.golang.org/grpc/metadata"
 	"gopkg.in/yaml.v2"
 
-	authzv1 "github.com/bhusha-n/iraaccess-client/proto/authzv1"
+	authzv1 "github.com/bhusha-n/iraaccess-client/v2/proto/authzv1"
 )
 
 type (
