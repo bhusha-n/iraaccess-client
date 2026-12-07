@@ -580,9 +580,7 @@ func (c *Client) ListUserTenants(ctx context.Context, targetAppID, userID, reque
 	resp, err := c.api.ListUserTenants(
 		c.authed(ctx),
 		&authzv1.ListUserTenantsRequest{
-			TargetAppId: targetAppID,
-			UserId:      userID,
-			RequestedBy: requestedBY,
+			UserId: userID,
 		})
 
 	if err != nil {

@@ -651,9 +651,7 @@ Retrieve tenant IDs associated with a user in an application.
 ```go
 tenants, err := client.ListUserTenants(
     ctx,
-    "web_shub",
     "user-001",
-    "system-admin",
 )
 if err != nil {
     log.Printf("failed to list user tenants: %v", err)

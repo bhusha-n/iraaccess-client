@@ -290,8 +290,6 @@ message ListTenantAdminsResponse {
 
 message ListUserTenantsRequest {
   string user_id = 1;
-  string target_app_id = 2;
-  string requested_by=3;
 }
 
 message ListUserTenantsResponse {

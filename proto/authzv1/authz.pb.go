@@ -2361,8 +2361,6 @@ func (x *ListTenantAdminsResponse) GetUserIds() []string {
 type ListUserTenantsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	TargetAppId   string                 `protobuf:"bytes,2,opt,name=target_app_id,json=targetAppId,proto3" json:"target_app_id,omitempty"`
-	RequestedBy   string                 `protobuf:"bytes,3,opt,name=requested_by,json=requestedBy,proto3" json:"requested_by,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2400,20 +2398,6 @@ func (*ListUserTenantsRequest) Descriptor() ([]byte, []int) {
 func (x *ListUserTenantsRequest) GetUserId() string {
 	if x != nil {
 		return x.UserId
-	}
-	return ""
-}
-
-func (x *ListUserTenantsRequest) GetTargetAppId() string {
-	if x != nil {
-		return x.TargetAppId
-	}
-	return ""
-}
-
-func (x *ListUserTenantsRequest) GetRequestedBy() string {
-	if x != nil {
-		return x.RequestedBy
 	}
 	return ""
 }
@@ -2624,11 +2608,9 @@ const file_proto_authzv1_authz_proto_rawDesc = "" +
 	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x1b\n" +
 	"\tzed_token\x18\x03 \x01(\tR\bzedToken\"5\n" +
 	"\x18ListTenantAdminsResponse\x12\x19\n" +
-	"\buser_ids\x18\x01 \x03(\tR\auserIds\"x\n" +
+	"\buser_ids\x18\x01 \x03(\tR\auserIds\"1\n" +
 	"\x16ListUserTenantsRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\"\n" +
-	"\rtarget_app_id\x18\x02 \x01(\tR\vtargetAppId\x12!\n" +
-	"\frequested_by\x18\x03 \x01(\tR\vrequestedBy\"8\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\"8\n" +
 	"\x17ListUserTenantsResponse\x12\x1d\n" +
 	"\n" +
 	"tenant_ids\x18\x01 \x03(\tR\ttenantIds*`\n" +
