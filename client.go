@@ -576,7 +576,7 @@ func (c *Client) DeleteTenant(ctx context.Context, targetAppID, tenantID, delete
 	return nil
 }
 
-func (c *Client) ListUserTenants(ctx context.Context, targetAppID, userID, requestedBY string) ([]string, error) {
+func (c *Client) ListUserTenants(ctx context.Context, userID string) ([]string, error) {
 	resp, err := c.api.ListUserTenants(
 		c.authed(ctx),
 		&authzv1.ListUserTenantsRequest{
