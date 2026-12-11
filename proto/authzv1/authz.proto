@@ -40,6 +40,7 @@ service AccessManager {
   rpc CreateTenant(CreateTenantRequest) returns (CreateTenantResponse);
   rpc DeleteTenant(DeleteTenantRequest) returns (DeleteTenantResponse);
   rpc ListUserTenants(ListUserTenantsRequest) returns (ListUserTenantsResponse);
+  rpc ListApplicationTenants(ListApplicationTenantsRequest) returns (ListApplicationTenantsResponse);
 }
 
 
@@ -293,5 +294,14 @@ message ListUserTenantsRequest {
 }
 
 message ListUserTenantsResponse {
+  repeated string tenant_ids = 1;
+}
+
+message ListApplicationTenantsRequest {
+  string target_app_id = 1;
+  string requested_by = 2;
+}
+
+message ListApplicationTenantsResponse {
   repeated string tenant_ids = 1;
 }

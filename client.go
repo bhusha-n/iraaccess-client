@@ -589,6 +589,20 @@ func (c *Client) ListUserTenants(ctx context.Context, userID string) ([]string, 
 	return resp.GetTenantIds(), nil
 }
 
+func (c *Client) ListApplicationTenants(ctx context.Context, targetApp, requestedBy string) ([]string, error) {
+	resp, err := c.api.ListApplicationTenants(
+		c.authed(ctx),
+		&authzv1.ListApplicationTenantsRequest{
+			TargetAppId: targetApp,
+			RequestedBy: requestedBy,
+		})
+
+	if err != nil {
+		return nil, err
+	}
+	return resp.GetTenantIds(), nil
+}
+
 func ParseAction(value string) (Action, bool) {
 	action, ok := authzv1.Action_value["ACTION_"+value]
 	if !ok {

@@ -20,23 +20,24 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AccessManager_SetRole_FullMethodName            = "/iraaccess.v1.AccessManager/SetRole"
-	AccessManager_RemoveRole_FullMethodName         = "/iraaccess.v1.AccessManager/RemoveRole"
-	AccessManager_CheckAccess_FullMethodName        = "/iraaccess.v1.AccessManager/CheckAccess"
-	AccessManager_GetUserAccessTree_FullMethodName  = "/iraaccess.v1.AccessManager/GetUserAccessTree"
-	AccessManager_CreateRole_FullMethodName         = "/iraaccess.v1.AccessManager/CreateRole"
-	AccessManager_UpdateRole_FullMethodName         = "/iraaccess.v1.AccessManager/UpdateRole"
-	AccessManager_DeleteRole_FullMethodName         = "/iraaccess.v1.AccessManager/DeleteRole"
-	AccessManager_ListRoles_FullMethodName          = "/iraaccess.v1.AccessManager/ListRoles"
-	AccessManager_GetRoleDetails_FullMethodName     = "/iraaccess.v1.AccessManager/GetRoleDetails"
-	AccessManager_GetRoleMembers_FullMethodName     = "/iraaccess.v1.AccessManager/GetRoleMembers"
-	AccessManager_AssignUserToRole_FullMethodName   = "/iraaccess.v1.AccessManager/AssignUserToRole"
-	AccessManager_RemoveUserFromRole_FullMethodName = "/iraaccess.v1.AccessManager/RemoveUserFromRole"
-	AccessManager_ListSuperAdmins_FullMethodName    = "/iraaccess.v1.AccessManager/ListSuperAdmins"
-	AccessManager_ListTenantAdmins_FullMethodName   = "/iraaccess.v1.AccessManager/ListTenantAdmins"
-	AccessManager_CreateTenant_FullMethodName       = "/iraaccess.v1.AccessManager/CreateTenant"
-	AccessManager_DeleteTenant_FullMethodName       = "/iraaccess.v1.AccessManager/DeleteTenant"
-	AccessManager_ListUserTenants_FullMethodName    = "/iraaccess.v1.AccessManager/ListUserTenants"
+	AccessManager_SetRole_FullMethodName                = "/iraaccess.v1.AccessManager/SetRole"
+	AccessManager_RemoveRole_FullMethodName             = "/iraaccess.v1.AccessManager/RemoveRole"
+	AccessManager_CheckAccess_FullMethodName            = "/iraaccess.v1.AccessManager/CheckAccess"
+	AccessManager_GetUserAccessTree_FullMethodName      = "/iraaccess.v1.AccessManager/GetUserAccessTree"
+	AccessManager_CreateRole_FullMethodName             = "/iraaccess.v1.AccessManager/CreateRole"
+	AccessManager_UpdateRole_FullMethodName             = "/iraaccess.v1.AccessManager/UpdateRole"
+	AccessManager_DeleteRole_FullMethodName             = "/iraaccess.v1.AccessManager/DeleteRole"
+	AccessManager_ListRoles_FullMethodName              = "/iraaccess.v1.AccessManager/ListRoles"
+	AccessManager_GetRoleDetails_FullMethodName         = "/iraaccess.v1.AccessManager/GetRoleDetails"
+	AccessManager_GetRoleMembers_FullMethodName         = "/iraaccess.v1.AccessManager/GetRoleMembers"
+	AccessManager_AssignUserToRole_FullMethodName       = "/iraaccess.v1.AccessManager/AssignUserToRole"
+	AccessManager_RemoveUserFromRole_FullMethodName     = "/iraaccess.v1.AccessManager/RemoveUserFromRole"
+	AccessManager_ListSuperAdmins_FullMethodName        = "/iraaccess.v1.AccessManager/ListSuperAdmins"
+	AccessManager_ListTenantAdmins_FullMethodName       = "/iraaccess.v1.AccessManager/ListTenantAdmins"
+	AccessManager_CreateTenant_FullMethodName           = "/iraaccess.v1.AccessManager/CreateTenant"
+	AccessManager_DeleteTenant_FullMethodName           = "/iraaccess.v1.AccessManager/DeleteTenant"
+	AccessManager_ListUserTenants_FullMethodName        = "/iraaccess.v1.AccessManager/ListUserTenants"
+	AccessManager_ListApplicationTenants_FullMethodName = "/iraaccess.v1.AccessManager/ListApplicationTenants"
 )
 
 // AccessManagerClient is the client API for AccessManager service.
@@ -66,6 +67,7 @@ type AccessManagerClient interface {
 	CreateTenant(ctx context.Context, in *CreateTenantRequest, opts ...grpc.CallOption) (*CreateTenantResponse, error)
 	DeleteTenant(ctx context.Context, in *DeleteTenantRequest, opts ...grpc.CallOption) (*DeleteTenantResponse, error)
 	ListUserTenants(ctx context.Context, in *ListUserTenantsRequest, opts ...grpc.CallOption) (*ListUserTenantsResponse, error)
+	ListApplicationTenants(ctx context.Context, in *ListApplicationTenantsRequest, opts ...grpc.CallOption) (*ListApplicationTenantsResponse, error)
 }
 
 type accessManagerClient struct {
@@ -246,6 +248,16 @@ func (c *accessManagerClient) ListUserTenants(ctx context.Context, in *ListUserT
 	return out, nil
 }
 
+func (c *accessManagerClient) ListApplicationTenants(ctx context.Context, in *ListApplicationTenantsRequest, opts ...grpc.CallOption) (*ListApplicationTenantsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListApplicationTenantsResponse)
+	err := c.cc.Invoke(ctx, AccessManager_ListApplicationTenants_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AccessManagerServer is the server API for AccessManager service.
 // All implementations must embed UnimplementedAccessManagerServer
 // for forward compatibility.
@@ -273,6 +285,7 @@ type AccessManagerServer interface {
 	CreateTenant(context.Context, *CreateTenantRequest) (*CreateTenantResponse, error)
 	DeleteTenant(context.Context, *DeleteTenantRequest) (*DeleteTenantResponse, error)
 	ListUserTenants(context.Context, *ListUserTenantsRequest) (*ListUserTenantsResponse, error)
+	ListApplicationTenants(context.Context, *ListApplicationTenantsRequest) (*ListApplicationTenantsResponse, error)
 	mustEmbedUnimplementedAccessManagerServer()
 }
 
@@ -333,6 +346,9 @@ func (UnimplementedAccessManagerServer) DeleteTenant(context.Context, *DeleteTen
 }
 func (UnimplementedAccessManagerServer) ListUserTenants(context.Context, *ListUserTenantsRequest) (*ListUserTenantsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListUserTenants not implemented")
+}
+func (UnimplementedAccessManagerServer) ListApplicationTenants(context.Context, *ListApplicationTenantsRequest) (*ListApplicationTenantsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListApplicationTenants not implemented")
 }
 func (UnimplementedAccessManagerServer) mustEmbedUnimplementedAccessManagerServer() {}
 func (UnimplementedAccessManagerServer) testEmbeddedByValue()                       {}
@@ -661,6 +677,24 @@ func _AccessManager_ListUserTenants_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AccessManager_ListApplicationTenants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListApplicationTenantsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AccessManagerServer).ListApplicationTenants(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AccessManager_ListApplicationTenants_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AccessManagerServer).ListApplicationTenants(ctx, req.(*ListApplicationTenantsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AccessManager_ServiceDesc is the grpc.ServiceDesc for AccessManager service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -735,6 +769,10 @@ var AccessManager_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListUserTenants",
 			Handler:    _AccessManager_ListUserTenants_Handler,
+		},
+		{
+			MethodName: "ListApplicationTenants",
+			Handler:    _AccessManager_ListApplicationTenants_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

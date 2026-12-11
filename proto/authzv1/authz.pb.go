@@ -2446,6 +2446,102 @@ func (x *ListUserTenantsResponse) GetTenantIds() []string {
 	return nil
 }
 
+type ListApplicationTenantsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TargetAppId   string                 `protobuf:"bytes,1,opt,name=target_app_id,json=targetAppId,proto3" json:"target_app_id,omitempty"`
+	RequestedBy   string                 `protobuf:"bytes,2,opt,name=requested_by,json=requestedBy,proto3" json:"requested_by,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListApplicationTenantsRequest) Reset() {
+	*x = ListApplicationTenantsRequest{}
+	mi := &file_proto_authzv1_authz_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListApplicationTenantsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListApplicationTenantsRequest) ProtoMessage() {}
+
+func (x *ListApplicationTenantsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_authzv1_authz_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListApplicationTenantsRequest.ProtoReflect.Descriptor instead.
+func (*ListApplicationTenantsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_authzv1_authz_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *ListApplicationTenantsRequest) GetTargetAppId() string {
+	if x != nil {
+		return x.TargetAppId
+	}
+	return ""
+}
+
+func (x *ListApplicationTenantsRequest) GetRequestedBy() string {
+	if x != nil {
+		return x.RequestedBy
+	}
+	return ""
+}
+
+type ListApplicationTenantsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantIds     []string               `protobuf:"bytes,1,rep,name=tenant_ids,json=tenantIds,proto3" json:"tenant_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListApplicationTenantsResponse) Reset() {
+	*x = ListApplicationTenantsResponse{}
+	mi := &file_proto_authzv1_authz_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListApplicationTenantsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListApplicationTenantsResponse) ProtoMessage() {}
+
+func (x *ListApplicationTenantsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_authzv1_authz_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListApplicationTenantsResponse.ProtoReflect.Descriptor instead.
+func (*ListApplicationTenantsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_authzv1_authz_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *ListApplicationTenantsResponse) GetTenantIds() []string {
+	if x != nil {
+		return x.TenantIds
+	}
+	return nil
+}
+
 var File_proto_authzv1_authz_proto protoreflect.FileDescriptor
 
 const file_proto_authzv1_authz_proto_rawDesc = "" +
@@ -2613,6 +2709,12 @@ const file_proto_authzv1_authz_proto_rawDesc = "" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\"8\n" +
 	"\x17ListUserTenantsResponse\x12\x1d\n" +
 	"\n" +
+	"tenant_ids\x18\x01 \x03(\tR\ttenantIds\"f\n" +
+	"\x1dListApplicationTenantsRequest\x12\"\n" +
+	"\rtarget_app_id\x18\x01 \x01(\tR\vtargetAppId\x12!\n" +
+	"\frequested_by\x18\x02 \x01(\tR\vrequestedBy\"?\n" +
+	"\x1eListApplicationTenantsResponse\x12\x1d\n" +
+	"\n" +
 	"tenant_ids\x18\x01 \x03(\tR\ttenantIds*`\n" +
 	"\tAdminRole\x12\x1a\n" +
 	"\x16ADMIN_ROLE_UNSPECIFIED\x10\x00\x12\x1b\n" +
@@ -2623,7 +2725,7 @@ const file_proto_authzv1_authz_proto_rawDesc = "" +
 	"\vACTION_VIEW\x10\x01\x12\x11\n" +
 	"\rACTION_CREATE\x10\x02\x12\x11\n" +
 	"\rACTION_UPDATE\x10\x03\x12\x11\n" +
-	"\rACTION_DELETE\x10\x042\xec\v\n" +
+	"\rACTION_DELETE\x10\x042\xe1\f\n" +
 	"\rAccessManager\x12F\n" +
 	"\aSetRole\x12\x1c.iraaccess.v1.SetRoleRequest\x1a\x1d.iraaccess.v1.SetRoleResponse\x12O\n" +
 	"\n" +
@@ -2645,7 +2747,8 @@ const file_proto_authzv1_authz_proto_rawDesc = "" +
 	"\x10ListTenantAdmins\x12%.iraaccess.v1.ListTenantAdminsRequest\x1a&.iraaccess.v1.ListTenantAdminsResponse\x12U\n" +
 	"\fCreateTenant\x12!.iraaccess.v1.CreateTenantRequest\x1a\".iraaccess.v1.CreateTenantResponse\x12U\n" +
 	"\fDeleteTenant\x12!.iraaccess.v1.DeleteTenantRequest\x1a\".iraaccess.v1.DeleteTenantResponse\x12^\n" +
-	"\x0fListUserTenants\x12$.iraaccess.v1.ListUserTenantsRequest\x1a%.iraaccess.v1.ListUserTenantsResponseB<Z:github.com/bhusha-n/IraAcesssManager/proto/authzv1;authzv1b\x06proto3"
+	"\x0fListUserTenants\x12$.iraaccess.v1.ListUserTenantsRequest\x1a%.iraaccess.v1.ListUserTenantsResponse\x12s\n" +
+	"\x16ListApplicationTenants\x12+.iraaccess.v1.ListApplicationTenantsRequest\x1a,.iraaccess.v1.ListApplicationTenantsResponseB<Z:github.com/bhusha-n/IraAcesssManager/proto/authzv1;authzv1b\x06proto3"
 
 var (
 	file_proto_authzv1_authz_proto_rawDescOnce sync.Once
@@ -2660,50 +2763,52 @@ func file_proto_authzv1_authz_proto_rawDescGZIP() []byte {
 }
 
 var file_proto_authzv1_authz_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_proto_authzv1_authz_proto_msgTypes = make([]protoimpl.MessageInfo, 40)
+var file_proto_authzv1_authz_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
 var file_proto_authzv1_authz_proto_goTypes = []any{
-	(AdminRole)(0),                     // 0: iraaccess.v1.AdminRole
-	(Action)(0),                        // 1: iraaccess.v1.Action
-	(*SetRoleRequest)(nil),             // 2: iraaccess.v1.SetRoleRequest
-	(*SetRoleResponse)(nil),            // 3: iraaccess.v1.SetRoleResponse
-	(*RemoveRoleRequest)(nil),          // 4: iraaccess.v1.RemoveRoleRequest
-	(*RemoveRoleResponse)(nil),         // 5: iraaccess.v1.RemoveRoleResponse
-	(*CheckAccessRequest)(nil),         // 6: iraaccess.v1.CheckAccessRequest
-	(*CheckAccessResponse)(nil),        // 7: iraaccess.v1.CheckAccessResponse
-	(*GetUserAccessTreeRequest)(nil),   // 8: iraaccess.v1.GetUserAccessTreeRequest
-	(*GetUserAccessTreeResponse)(nil),  // 9: iraaccess.v1.GetUserAccessTreeResponse
-	(*ApplicationAccess)(nil),          // 10: iraaccess.v1.ApplicationAccess
-	(*TenantAccess)(nil),               // 11: iraaccess.v1.TenantAccess
-	(*ResourceTypeAccess)(nil),         // 12: iraaccess.v1.ResourceTypeAccess
-	(*RoleAccess)(nil),                 // 13: iraaccess.v1.RoleAccess
-	(*RolePermission)(nil),             // 14: iraaccess.v1.RolePermission
-	(*CreateRoleRequest)(nil),          // 15: iraaccess.v1.CreateRoleRequest
-	(*CreateRoleResponse)(nil),         // 16: iraaccess.v1.CreateRoleResponse
-	(*UpdateRoleRequest)(nil),          // 17: iraaccess.v1.UpdateRoleRequest
-	(*UpdateRoleResponse)(nil),         // 18: iraaccess.v1.UpdateRoleResponse
-	(*DeleteRoleRequest)(nil),          // 19: iraaccess.v1.DeleteRoleRequest
-	(*DeleteRoleResponse)(nil),         // 20: iraaccess.v1.DeleteRoleResponse
-	(*ListRolesRequest)(nil),           // 21: iraaccess.v1.ListRolesRequest
-	(*ListRolesResponse)(nil),          // 22: iraaccess.v1.ListRolesResponse
-	(*PermissionRole)(nil),             // 23: iraaccess.v1.PermissionRole
-	(*GetRoleRequest)(nil),             // 24: iraaccess.v1.GetRoleRequest
-	(*GetRoleResponse)(nil),            // 25: iraaccess.v1.GetRoleResponse
-	(*GetRoleMembersRequest)(nil),      // 26: iraaccess.v1.GetRoleMembersRequest
-	(*GetRoleMembersResponse)(nil),     // 27: iraaccess.v1.GetRoleMembersResponse
-	(*AssignUserToRoleRequest)(nil),    // 28: iraaccess.v1.AssignUserToRoleRequest
-	(*AssignUserToRoleResponse)(nil),   // 29: iraaccess.v1.AssignUserToRoleResponse
-	(*RemoveUserFromRoleRequest)(nil),  // 30: iraaccess.v1.RemoveUserFromRoleRequest
-	(*RemoveUserFromRoleResponse)(nil), // 31: iraaccess.v1.RemoveUserFromRoleResponse
-	(*ListSuperAdminsRequest)(nil),     // 32: iraaccess.v1.ListSuperAdminsRequest
-	(*ListSuperAdminsResponse)(nil),    // 33: iraaccess.v1.ListSuperAdminsResponse
-	(*ListTenantAdminsRequest)(nil),    // 34: iraaccess.v1.ListTenantAdminsRequest
-	(*CreateTenantRequest)(nil),        // 35: iraaccess.v1.CreateTenantRequest
-	(*CreateTenantResponse)(nil),       // 36: iraaccess.v1.CreateTenantResponse
-	(*DeleteTenantRequest)(nil),        // 37: iraaccess.v1.DeleteTenantRequest
-	(*DeleteTenantResponse)(nil),       // 38: iraaccess.v1.DeleteTenantResponse
-	(*ListTenantAdminsResponse)(nil),   // 39: iraaccess.v1.ListTenantAdminsResponse
-	(*ListUserTenantsRequest)(nil),     // 40: iraaccess.v1.ListUserTenantsRequest
-	(*ListUserTenantsResponse)(nil),    // 41: iraaccess.v1.ListUserTenantsResponse
+	(AdminRole)(0),                         // 0: iraaccess.v1.AdminRole
+	(Action)(0),                            // 1: iraaccess.v1.Action
+	(*SetRoleRequest)(nil),                 // 2: iraaccess.v1.SetRoleRequest
+	(*SetRoleResponse)(nil),                // 3: iraaccess.v1.SetRoleResponse
+	(*RemoveRoleRequest)(nil),              // 4: iraaccess.v1.RemoveRoleRequest
+	(*RemoveRoleResponse)(nil),             // 5: iraaccess.v1.RemoveRoleResponse
+	(*CheckAccessRequest)(nil),             // 6: iraaccess.v1.CheckAccessRequest
+	(*CheckAccessResponse)(nil),            // 7: iraaccess.v1.CheckAccessResponse
+	(*GetUserAccessTreeRequest)(nil),       // 8: iraaccess.v1.GetUserAccessTreeRequest
+	(*GetUserAccessTreeResponse)(nil),      // 9: iraaccess.v1.GetUserAccessTreeResponse
+	(*ApplicationAccess)(nil),              // 10: iraaccess.v1.ApplicationAccess
+	(*TenantAccess)(nil),                   // 11: iraaccess.v1.TenantAccess
+	(*ResourceTypeAccess)(nil),             // 12: iraaccess.v1.ResourceTypeAccess
+	(*RoleAccess)(nil),                     // 13: iraaccess.v1.RoleAccess
+	(*RolePermission)(nil),                 // 14: iraaccess.v1.RolePermission
+	(*CreateRoleRequest)(nil),              // 15: iraaccess.v1.CreateRoleRequest
+	(*CreateRoleResponse)(nil),             // 16: iraaccess.v1.CreateRoleResponse
+	(*UpdateRoleRequest)(nil),              // 17: iraaccess.v1.UpdateRoleRequest
+	(*UpdateRoleResponse)(nil),             // 18: iraaccess.v1.UpdateRoleResponse
+	(*DeleteRoleRequest)(nil),              // 19: iraaccess.v1.DeleteRoleRequest
+	(*DeleteRoleResponse)(nil),             // 20: iraaccess.v1.DeleteRoleResponse
+	(*ListRolesRequest)(nil),               // 21: iraaccess.v1.ListRolesRequest
+	(*ListRolesResponse)(nil),              // 22: iraaccess.v1.ListRolesResponse
+	(*PermissionRole)(nil),                 // 23: iraaccess.v1.PermissionRole
+	(*GetRoleRequest)(nil),                 // 24: iraaccess.v1.GetRoleRequest
+	(*GetRoleResponse)(nil),                // 25: iraaccess.v1.GetRoleResponse
+	(*GetRoleMembersRequest)(nil),          // 26: iraaccess.v1.GetRoleMembersRequest
+	(*GetRoleMembersResponse)(nil),         // 27: iraaccess.v1.GetRoleMembersResponse
+	(*AssignUserToRoleRequest)(nil),        // 28: iraaccess.v1.AssignUserToRoleRequest
+	(*AssignUserToRoleResponse)(nil),       // 29: iraaccess.v1.AssignUserToRoleResponse
+	(*RemoveUserFromRoleRequest)(nil),      // 30: iraaccess.v1.RemoveUserFromRoleRequest
+	(*RemoveUserFromRoleResponse)(nil),     // 31: iraaccess.v1.RemoveUserFromRoleResponse
+	(*ListSuperAdminsRequest)(nil),         // 32: iraaccess.v1.ListSuperAdminsRequest
+	(*ListSuperAdminsResponse)(nil),        // 33: iraaccess.v1.ListSuperAdminsResponse
+	(*ListTenantAdminsRequest)(nil),        // 34: iraaccess.v1.ListTenantAdminsRequest
+	(*CreateTenantRequest)(nil),            // 35: iraaccess.v1.CreateTenantRequest
+	(*CreateTenantResponse)(nil),           // 36: iraaccess.v1.CreateTenantResponse
+	(*DeleteTenantRequest)(nil),            // 37: iraaccess.v1.DeleteTenantRequest
+	(*DeleteTenantResponse)(nil),           // 38: iraaccess.v1.DeleteTenantResponse
+	(*ListTenantAdminsResponse)(nil),       // 39: iraaccess.v1.ListTenantAdminsResponse
+	(*ListUserTenantsRequest)(nil),         // 40: iraaccess.v1.ListUserTenantsRequest
+	(*ListUserTenantsResponse)(nil),        // 41: iraaccess.v1.ListUserTenantsResponse
+	(*ListApplicationTenantsRequest)(nil),  // 42: iraaccess.v1.ListApplicationTenantsRequest
+	(*ListApplicationTenantsResponse)(nil), // 43: iraaccess.v1.ListApplicationTenantsResponse
 }
 var file_proto_authzv1_authz_proto_depIdxs = []int32{
 	0,  // 0: iraaccess.v1.SetRoleRequest.role:type_name -> iraaccess.v1.AdminRole
@@ -2740,25 +2845,27 @@ var file_proto_authzv1_authz_proto_depIdxs = []int32{
 	35, // 31: iraaccess.v1.AccessManager.CreateTenant:input_type -> iraaccess.v1.CreateTenantRequest
 	37, // 32: iraaccess.v1.AccessManager.DeleteTenant:input_type -> iraaccess.v1.DeleteTenantRequest
 	40, // 33: iraaccess.v1.AccessManager.ListUserTenants:input_type -> iraaccess.v1.ListUserTenantsRequest
-	3,  // 34: iraaccess.v1.AccessManager.SetRole:output_type -> iraaccess.v1.SetRoleResponse
-	5,  // 35: iraaccess.v1.AccessManager.RemoveRole:output_type -> iraaccess.v1.RemoveRoleResponse
-	7,  // 36: iraaccess.v1.AccessManager.CheckAccess:output_type -> iraaccess.v1.CheckAccessResponse
-	9,  // 37: iraaccess.v1.AccessManager.GetUserAccessTree:output_type -> iraaccess.v1.GetUserAccessTreeResponse
-	16, // 38: iraaccess.v1.AccessManager.CreateRole:output_type -> iraaccess.v1.CreateRoleResponse
-	18, // 39: iraaccess.v1.AccessManager.UpdateRole:output_type -> iraaccess.v1.UpdateRoleResponse
-	20, // 40: iraaccess.v1.AccessManager.DeleteRole:output_type -> iraaccess.v1.DeleteRoleResponse
-	22, // 41: iraaccess.v1.AccessManager.ListRoles:output_type -> iraaccess.v1.ListRolesResponse
-	25, // 42: iraaccess.v1.AccessManager.GetRoleDetails:output_type -> iraaccess.v1.GetRoleResponse
-	27, // 43: iraaccess.v1.AccessManager.GetRoleMembers:output_type -> iraaccess.v1.GetRoleMembersResponse
-	29, // 44: iraaccess.v1.AccessManager.AssignUserToRole:output_type -> iraaccess.v1.AssignUserToRoleResponse
-	31, // 45: iraaccess.v1.AccessManager.RemoveUserFromRole:output_type -> iraaccess.v1.RemoveUserFromRoleResponse
-	33, // 46: iraaccess.v1.AccessManager.ListSuperAdmins:output_type -> iraaccess.v1.ListSuperAdminsResponse
-	39, // 47: iraaccess.v1.AccessManager.ListTenantAdmins:output_type -> iraaccess.v1.ListTenantAdminsResponse
-	36, // 48: iraaccess.v1.AccessManager.CreateTenant:output_type -> iraaccess.v1.CreateTenantResponse
-	38, // 49: iraaccess.v1.AccessManager.DeleteTenant:output_type -> iraaccess.v1.DeleteTenantResponse
-	41, // 50: iraaccess.v1.AccessManager.ListUserTenants:output_type -> iraaccess.v1.ListUserTenantsResponse
-	34, // [34:51] is the sub-list for method output_type
-	17, // [17:34] is the sub-list for method input_type
+	42, // 34: iraaccess.v1.AccessManager.ListApplicationTenants:input_type -> iraaccess.v1.ListApplicationTenantsRequest
+	3,  // 35: iraaccess.v1.AccessManager.SetRole:output_type -> iraaccess.v1.SetRoleResponse
+	5,  // 36: iraaccess.v1.AccessManager.RemoveRole:output_type -> iraaccess.v1.RemoveRoleResponse
+	7,  // 37: iraaccess.v1.AccessManager.CheckAccess:output_type -> iraaccess.v1.CheckAccessResponse
+	9,  // 38: iraaccess.v1.AccessManager.GetUserAccessTree:output_type -> iraaccess.v1.GetUserAccessTreeResponse
+	16, // 39: iraaccess.v1.AccessManager.CreateRole:output_type -> iraaccess.v1.CreateRoleResponse
+	18, // 40: iraaccess.v1.AccessManager.UpdateRole:output_type -> iraaccess.v1.UpdateRoleResponse
+	20, // 41: iraaccess.v1.AccessManager.DeleteRole:output_type -> iraaccess.v1.DeleteRoleResponse
+	22, // 42: iraaccess.v1.AccessManager.ListRoles:output_type -> iraaccess.v1.ListRolesResponse
+	25, // 43: iraaccess.v1.AccessManager.GetRoleDetails:output_type -> iraaccess.v1.GetRoleResponse
+	27, // 44: iraaccess.v1.AccessManager.GetRoleMembers:output_type -> iraaccess.v1.GetRoleMembersResponse
+	29, // 45: iraaccess.v1.AccessManager.AssignUserToRole:output_type -> iraaccess.v1.AssignUserToRoleResponse
+	31, // 46: iraaccess.v1.AccessManager.RemoveUserFromRole:output_type -> iraaccess.v1.RemoveUserFromRoleResponse
+	33, // 47: iraaccess.v1.AccessManager.ListSuperAdmins:output_type -> iraaccess.v1.ListSuperAdminsResponse
+	39, // 48: iraaccess.v1.AccessManager.ListTenantAdmins:output_type -> iraaccess.v1.ListTenantAdminsResponse
+	36, // 49: iraaccess.v1.AccessManager.CreateTenant:output_type -> iraaccess.v1.CreateTenantResponse
+	38, // 50: iraaccess.v1.AccessManager.DeleteTenant:output_type -> iraaccess.v1.DeleteTenantResponse
+	41, // 51: iraaccess.v1.AccessManager.ListUserTenants:output_type -> iraaccess.v1.ListUserTenantsResponse
+	43, // 52: iraaccess.v1.AccessManager.ListApplicationTenants:output_type -> iraaccess.v1.ListApplicationTenantsResponse
+	35, // [35:53] is the sub-list for method output_type
+	17, // [17:35] is the sub-list for method input_type
 	17, // [17:17] is the sub-list for extension type_name
 	17, // [17:17] is the sub-list for extension extendee
 	0,  // [0:17] is the sub-list for field type_name
@@ -2777,7 +2884,7 @@ func file_proto_authzv1_authz_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_authzv1_authz_proto_rawDesc), len(file_proto_authzv1_authz_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   40,
+			NumMessages:   42,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
