@@ -83,9 +83,9 @@ class UserAccessTreeResult:
 class IraAccessClient:
 
     def __init__(self, iam_url: str, client_id: str):
-        self.client_id = client_id
-        self.channel = grpc.insecure_channel(iam_url)
-        self.api = pb_grpc.AccessManagerStub(self.channel)
+        self._client_id = client_id
+        self._channel = grpc.insecure_channel(iam_url)
+        self._stub = pb_grpc.AccessManagerStub(self._channel)
 
     @classmethod
     def initialize_ira_access(cls, ira_auth: str) -> "IraAccessClient":
@@ -114,11 +114,11 @@ class IraAccessClient:
         return cls(iam_url, client_id)
 
     def close(self):
-        if self.channel is not None:
-            self.channel.close()
+        if self._channel is not None:
+            self._channel.close()
 
     def _metadata(self):
-        return (("client_id", self.client_id),)
+        return (("client_id", self._client_id),)
 
     def _call(self, method, request):
         return method(request, metadata=self._metadata())
@@ -157,7 +157,7 @@ class IraAccessClient:
         self, target_app_id, tenant_id, user_id, role, granted_by
     ):
         response = self._call(
-            self.api.SetRole,
+            self._stub.SetRole,
             pb.SetRoleRequest(
                 target_app_id=target_app_id,
                 tenant_id=tenant_id,
@@ -176,7 +176,7 @@ class IraAccessClient:
         self, target_app_id, tenant_id, user_id, role, deleted_by
     ):
         response = self._call(
-            self.api.RemoveRole,
+            self._stub.RemoveRole,
             pb.RemoveRoleRequest(
                 target_app_id=target_app_id,
                 tenant_id=tenant_id,
@@ -197,7 +197,7 @@ class IraAccessClient:
         self, user_id, tenant_id, resource_type, action
     ):
         response = self._call(
-            self.api.CheckAccess,
+            self._stub.CheckAccess,
             pb.CheckAccessRequest(
                 user_id=user_id,
                 tenant_id=tenant_id,
@@ -220,7 +220,7 @@ class IraAccessClient:
         requested_by="",
     ):
         response = self._call(
-            self.api.GetUserAccessTree,
+            self._stub.GetUserAccessTree,
             pb.GetUserAccessTreeRequest(
                 user_id=user_id,
                 target_app_id=target_app_id,
@@ -308,7 +308,7 @@ class IraAccessClient:
         self, target_app_id, role_id, permissions, created_by
     ):
         response = self._call(
-            self.api.CreateRole,
+            self._stub.CreateRole,
             pb.CreateRoleRequest(
                 target_app_id=target_app_id,
                 role_id=role_id,
@@ -326,7 +326,7 @@ class IraAccessClient:
         self, target_app_id, role_id, permissions, updated_by
     ):
         response = self._call(
-            self.api.UpdateRole,
+            self._stub.UpdateRole,
             pb.UpdateRoleRequest(
                 target_app_id=target_app_id,
                 role_id=role_id,
@@ -342,7 +342,7 @@ class IraAccessClient:
 
     def delete_role(self, target_app_id, role_id, deleted_by):
         response = self._call(
-            self.api.DeleteRole,
+            self._stub.DeleteRole,
             pb.DeleteRoleRequest(
                 target_app_id=target_app_id,
                 role_id=role_id,
@@ -357,7 +357,7 @@ class IraAccessClient:
 
     def list_roles(self, target_app_id, requested_by):
         response = self._call(
-            self.api.ListRoles,
+            self._stub.ListRoles,
             pb.ListRolesRequest(
                 target_app_id=target_app_id,
                 requested_by=requested_by,
@@ -370,7 +370,7 @@ class IraAccessClient:
 
     def get_role_details(self, target_app_id, role_id, requested_by):
         response = self._call(
-            self.api.GetRoleDetails,
+            self._stub.GetRoleDetails,
             pb.GetRoleRequest(
                 target_app_id=target_app_id,
                 role_id=role_id,
@@ -393,7 +393,7 @@ class IraAccessClient:
         self, target_app_id, role_id, tenant_id, requested_by
     ):
         response = self._call(
-            self.api.GetRoleMembers,
+            self._stub.GetRoleMembers,
             pb.GetRoleMembersRequest(
                 target_app_id=target_app_id,
                 role_id=role_id,
@@ -414,7 +414,7 @@ class IraAccessClient:
         self, target_app_id, tenant_id, role_id, user_id, granted_by
     ):
         response = self._call(
-            self.api.AssignUserToRole,
+            self._stub.AssignUserToRole,
             pb.AssignUserToRoleRequest(
                 target_app_id=target_app_id,
                 tenant_id=tenant_id,
@@ -434,7 +434,7 @@ class IraAccessClient:
         self, target_app_id, tenant_id, role_id, user_id, deleted_by
     ):
         response = self._call(
-            self.api.RemoveUserFromRole,
+            self._stub.RemoveUserFromRole,
             pb.RemoveUserFromRoleRequest(
                 target_app_id=target_app_id,
                 tenant_id=tenant_id,
@@ -454,7 +454,7 @@ class IraAccessClient:
 
     def list_super_admins_in_app(self, target_app_id, requested_by):
         return self._call(
-            self.api.ListSuperAdmins,
+            self._stub.ListSuperAdmins,
             pb.ListSuperAdminsRequest(
                 target_app_id=target_app_id,
                 requested_by=requested_by,
@@ -465,7 +465,7 @@ class IraAccessClient:
         self, target_app_id, tenant_id, requested_by
     ):
         return self._call(
-            self.api.ListTenantAdmins,
+            self._stub.ListTenantAdmins,
             pb.ListTenantAdminsRequest(
                 target_app_id=target_app_id,
                 tenant_id=tenant_id,
@@ -477,7 +477,7 @@ class IraAccessClient:
 
     def create_tenant(self, target_app_id, tenant_id, created_by):
         response = self._call(
-            self.api.CreateTenant,
+            self._stub.CreateTenant,
             pb.CreateTenantRequest(
                 target_app_id=target_app_id,
                 tenant_id=tenant_id,
@@ -492,7 +492,7 @@ class IraAccessClient:
 
     def delete_tenant(self, target_app_id, tenant_id, deleted_by):
         response = self._call(
-            self.api.DeleteTenant,
+            self._stub.DeleteTenant,
             pb.DeleteTenantRequest(
                 target_app_id=target_app_id,
                 tenant_id=tenant_id,
@@ -507,7 +507,7 @@ class IraAccessClient:
 
     def list_user_tenants(self, user_id):
         response = self._call(
-            self.api.ListUserTenants,
+            self._stub.ListUserTenants,
             pb.ListUserTenantsRequest(user_id=user_id),
         )
 
@@ -515,7 +515,7 @@ class IraAccessClient:
 
     def list_application_tenants(self, target_app_id, requested_by):
         response = self._call(
-            self.api.ListApplicationTenants,
+            self._stub.ListApplicationTenants,
             pb.ListApplicationTenantsRequest(
                 target_app_id=target_app_id,
                 requested_by=requested_by,
