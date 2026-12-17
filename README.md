@@ -932,4 +932,47 @@ Always handle returned errors before proceeding with protected operations.
 
 ---
 
+## 18. Python SDK
+
+The IraAccess client is also available as a Python SDK.
+
+### Installation
+
+Install the Python client directly from GitHub:
+
+``` bash
+pip install git+https://github.com/bhusha-n/iraaccess-client.git
+```
+
+The package installs its required dependencies (`grpcio`, `protobuf`,
+and `PyYAML`) automatically.
+
+### Usage
+
+Import `IraAccessClient` and initialize it using your `ira-auth.yaml`
+configuration file:
+
+``` python
+from iraaccess import IraAccessClient
+
+client = IraAccessClient.initialize_ira_access("ira-auth.yaml")
+
+try:
+    tenants = client.list_user_tenants("USER_ID")
+
+    for tenant in tenants:
+        print(tenant)
+
+finally:
+    client.close()
+```
+
+Replace `USER_ID` with the ID of the user whose associated tenants you
+want to retrieve.
+
+The `ira-auth.yaml` file must contain the `client_id` and `iam_url`
+fields described in the Configuration section.
+
+------------------------------------------------------------------------
+
 **IraAccess — Centralized Authorization. Application Isolation. Role-Based Access Control.**
