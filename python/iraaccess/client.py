@@ -88,7 +88,7 @@ class IraAccessClient:
         self.api = pb_grpc.AccessManagerStub(self.channel)
 
     @classmethod
-    def initialize_ira_access(cls, ira_auth: str):
+    def initialize_ira_access(cls, ira_auth: str) -> "IraAccessClient":
         config_path = Path(ira_auth)
 
         try:
